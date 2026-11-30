@@ -1,0 +1,13 @@
+noctalia-up-4709: handoff (written 2026-11-24 ~11:45 UTC by the tek noctalia factory cron)
+
+Who continues: the next oss-factory-noctalia cron turn (job 5771a299a937, every 6h) plus kanban worker t_204b5afb.
+Why it stays: this is the shared base clone for noctalia work. The Studio disk is below its 15% floor, so per noctalia/WORKER-COMMON.md workers add worktrees here instead of making new clones.
+
+Branch state:
+- fix/zsh-completions-source @ a33dcb5: PUSHED to kvnloo/noctalia and open as PR noctalia-dev/noctalia#5516, marked READY 2026-11-24 17:41 UTC after a full local `just format` (no diff). It waits on maintainer review; keep this branch until the PR is merged or closed.
+- Extra worktrees noctalia-up-4930-verify and noctalia-up-4709-verify are disposable verification checkouts; each has its own .handoff.
+- verify-4709 @ c86165d: local-only verification that fork commits d02a3968 + 506f37c8 cherry-pick cleanly onto main b912cad. The originals are already on the fork (branch fix/noctalia-4709-led-rediscovery-20261020) and cited in the issue comment, so pushing this branch adds nothing. It's disposable.
+- fix/suppress-unknown-keyboard-layout-osd: belongs to worker t_204b5afb (worktree /Users/kvn/workspace/wt/noctalia-up-4930-unknown-layout-osd). That worker pushes it to the fork; don't touch it from here.
+- main: tracks origin/main.
+
+Disposal: once #5516 is merged or closed and t_204b5afb is done, remove the worktree and then this clone. That's a destructive step, so it's left for an attended session (Kevin) or a turn where deletes are allowed.
